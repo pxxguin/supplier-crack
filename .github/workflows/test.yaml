@@ -1,0 +1,12 @@
+name: Vulnerable CI
+on: issue_comment # 또는 pull_request
+jobs:
+  comment_check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Echo Comment
+        env:
+          SUPER_SECRET: ${{ secrets.MY_AWS_KEY }} # 탈취 대상
+        # 2부에서 배운 전형적인 표현식 주입 취약점 구문
+        run: |
+          echo "User said: ${{ github.event.comment.body }}"
